@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f1e7"><title>Japa Tracker</title>
+<style>
+:root{--cream:#f7f1e7;--paper:#fffaf2;--ink:#35251f;--muted:#806d60;--red:#9d3d36;--gold:#b58a42;--line:#e9dcc9;--green:#526b4e}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,serif;background:radial-gradient(circle at 10% 0%,#fffaf1,transparent 38%),var(--cream)}
+button,input{font:inherit}.shell{width:min(960px,92vw);margin:auto;padding:34px 0 56px}header{text-align:center;margin-bottom:26px}.symbol{color:var(--gold);font-size:28px}
+h1{margin:8px 0 5px;font-size:clamp(2rem,5vw,3.1rem);font-weight:500;letter-spacing:.04em}.subtitle,.userline{color:var(--muted)}
+.panel{background:rgba(255,250,242,.94);border:1px solid var(--line);border-radius:22px;padding:25px;box-shadow:0 14px 40px rgba(70,43,28,.09)}
+.login-panel{max-width:470px;margin:42px auto;text-align:center}.login-panel p{color:var(--muted);line-height:1.6}
+.btn{border:0;border-radius:999px;padding:13px 21px;cursor:pointer;transition:.18s}.btn:disabled{opacity:.55;cursor:not-allowed}
+.primary{background:var(--red);color:white}.primary:hover{filter:brightness(.9);transform:translateY(-1px)}
+.secondary{background:#f0e5d5;color:var(--ink);border:1px solid var(--line)}.google{background:white;color:#3c332e;border:1px solid #ddd1c2;display:inline-flex;align-items:center;gap:11px;font: .95rem Arial,sans-serif}
+.google-mark{font-weight:bold;color:#4285f4;font-size:1.2rem}.hidden{display:none!important}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}.section-title{margin:0 0 18px;font-size:1.45rem;font-weight:500}
+.count-card{text-align:center;padding:30px 20px}.eyebrow{color:var(--gold);letter-spacing:.16em;text-transform:uppercase;font:700 .72rem Arial,sans-serif}
+.count{font-size:clamp(3.8rem,11vw,6rem);line-height:1.1;margin:14px 0 22px;color:var(--red);font-variant-numeric:tabular-nums}
+.button-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.manual{margin-top:25px;padding-top:21px;border-top:1px solid var(--line);text-align:left}
+label{display:block;color:var(--muted);font:.82rem Arial,sans-serif;margin-bottom:8px}.input-row{display:flex;gap:9px}
+input{min-width:0;width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:#fffdf9;color:var(--ink)}
+.note{color:var(--muted);font-size:.82rem;line-height:1.45;margin:10px 0 0}.score-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.score-list{list-style:none;padding:0;margin:0}.score-list li{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.score-list li:last-child{border:0}.rank{width:29px;height:29px;display:grid;place-items:center;border-radius:50%;background:#f0e5d5;color:var(--red);font:bold .8rem Arial,sans-serif}
+.person{flex:1;min-width:0}.person strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.person small{color:var(--muted);font:.75rem Arial,sans-serif}.score{font:bold .95rem Arial,sans-serif;color:var(--green);white-space:nowrap}
+.empty{color:var(--muted);text-align:center;padding:24px 4px;line-height:1.5}.status{min-height:20px;color:var(--green);font:.83rem Arial,sans-serif;margin-top:12px}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:25px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.panel{padding:20px}.shell{padding-top:24px}}
+</style></head>
+<body><main class="shell">
+<header><div class="symbol">ॐ</div><h1>Japa Tracker</h1><div class="subtitle">A little devotion, one count at a time</div></header>
+<section id="loginView" class="panel login-panel"><div class="symbol">✦</div><h2 class="section-title">Welcome</h2>
+<p>Sign in to begin your Japa and see the community scoreboard.</p>
+<button id="googleLogin" class="btn google"><span class="google-mark">G</span> Continue with Google</button>
+<div id="loginStatus" class="status" role="status"></div><p class="note">Your Japa total is saved to your account and synced to the scoreboard.</p></section>
+<section id="appView" class="hidden"><div class="topbar"><div class="userline">Namaste, <strong id="displayName">devotee</strong> 🙏</div><button id="logout" class="btn secondary">Sign out</button></div>
+<div class="grid"><section class="panel count-card"><div class="eyebrow">Your Japa</div><div id="count" class="count">0</div>
+<div class="button-row"><button class="btn primary" data-add="1">+1 Japa</button><button class="btn secondary" data-add="10">+10</button><button class="btn secondary" data-add="108">+108</button></div>
+<div class="manual"><label for="manualAmount">Add completed Japa manually</label><div class="input-row"><input id="manualAmount" type="number" min="1" step="1" placeholder="Enter a number, e.g. 540"><button id="addManual" class="btn primary">Add</button></div>
+<p class="note">Manual entry adds to your existing total; it does not replace it.</p></div><div id="counterStatus" class="status" role="status"></div></section>
+<section class="panel"><div class="score-head"><h2 class="section-title">Collective Scoreboard</h2><span class="symbol">✧</span></div>
+<ol id="scoreboard" class="score-list"><li class="empty">Loading the scoreboard…</li></ol><p class="note">Rankings update automatically as participants add Japa.</p></section></div></section>
+<footer>Made with devotion • Japa Tracker</footer></main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,updateDoc,increment,collection,query,orderBy,limit,onSnapshot,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+const firebaseConfig={
+  apiKey:"AIzaSyBD19eVg-3RvFbTgd-AzF96zaBUu3IbIvo",
+  authDomain:"japa-tracker-a4dc7.firebaseapp.com",
+  projectId:"japa-tracker-a4dc7",
+  storageBucket:"japa-tracker-a4dc7.firebasestorage.app",
+  messagingSenderId:"112277842398",
+  appId:"1:112277842398:web:08fa2f701206f22f90d54f",
+  measurementId:"G-MPP2CLCXR3"
+};
+const $=id=>document.getElementById(id);let auth,db,currentUser,stopScoreboard;
+const configured=!Object.values(firebaseConfig).some(v=>String(v).startsWith("YOUR_"));
+if(configured){const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app)}
+else{$("loginStatus").textContent="Setup needed: add your Firebase project config in index.html.";$("googleLogin").disabled=true}
+$("googleLogin").addEventListener("click",async()=>{if(!auth)return;$("loginStatus").textContent="Opening Google sign-in…";try{await signInWithPopup(auth,new GoogleAuthProvider());$("loginStatus").textContent=""}catch(e){$("loginStatus").textContent=e.message}});
+$("logout").addEventListener("click",()=>signOut(auth));
+onAuthStateChanged(auth,async user=>{currentUser=user;$("loginView").classList.toggle("hidden",!!user);$("appView").classList.toggle("hidden",!user);if(!user){if(stopScoreboard)stopScoreboard();return}
+$("displayName").textContent=user.displayName||user.email||"devotee";const ref=doc(db,"participants",user.uid);const snap=await getDoc(ref);
+if(!snap.exists())await setDoc(ref,{displayName:user.displayName||"Devotee",photoURL:user.photoURL||"",totalJapa:0,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+else await updateDoc(ref,{displayName:user.displayName||snap.data().displayName||"Devotee",photoURL:user.photoURL||"",updatedAt:serverTimestamp()});
+const fresh=await getDoc(ref);$("count").textContent=Number(fresh.data()?.totalJapa||0).toLocaleString("en-IN");startScoreboard()});
+async function addJapa(amount){if(!currentUser||!Number.isSafeInteger(amount)||amount<=0)return;$("counterStatus").textContent="Saving…";try{const ref=doc(db,"participants",currentUser.uid);await updateDoc(ref,{totalJapa:increment(amount),updatedAt:serverTimestamp()});const snap=await getDoc(ref);$("count").textContent=Number(snap.data()?.totalJapa||0).toLocaleString("en-IN");$("counterStatus").textContent=`Added ${amount.toLocaleString("en-IN")} Japa.`}catch(e){$("counterStatus").textContent=e.message}}
+document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>addJapa(Number(b.dataset.add))));
+$("addManual").addEventListener("click",async()=>{const input=$("manualAmount"),amount=Number(input.value);if(!Number.isSafeInteger(amount)||amount<=0){$("counterStatus").textContent="Please enter a positive whole number.";return}await addJapa(amount);input.value=""});
+function startScoreboard(){if(stopScoreboard)stopScoreboard();const q=query(collection(db,"participants"),orderBy("totalJapa","desc"),limit(50));stopScoreboard=onSnapshot(q,s=>{$("scoreboard").innerHTML="";if(s.empty){$("scoreboard").innerHTML='<li class="empty">No Japa recorded yet. Be the first!</li>';return}let rank=0;s.forEach(item=>{rank++;const d=item.data(),li=document.createElement("li"),r=document.createElement("span"),p=document.createElement("span"),n=document.createElement("strong"),small=document.createElement("small"),score=document.createElement("span");r.className="rank";r.textContent=rank;p.className="person";n.textContent=d.displayName||"Devotee";small.textContent=item.id===currentUser?.uid?"You":"Participant";p.append(n,small);score.className="score";score.textContent=Number(d.totalJapa||0).toLocaleString("en-IN");li.append(r,p,score);$("scoreboard").append(li)})},e=>{$("scoreboard").textContent=e.message})}
+</script></body></html>
